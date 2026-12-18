@@ -1,0 +1,43 @@
+x-db-name: &db-name ${DB_NAME:-myapp_db}
+x-db-user: &db-user ${DB_USER:-myuser}
+x-db-password: &db-password ${DB_PASSWORD:-mypassword}
+
+services:
+  conduit-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: *db-name
+      POSTGRES_USER: *db-user
+      POSTGRES_PASSWORD: *db-password
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", *db-user, "-d", *db-name]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    volumes:
+      - conduit-db-data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+
+
+
+  conduit-app:
+    depends_on:
+      conduit-db:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: DockerFile.realworld-conduit-app
+    environment:
+      JWT_KEY: ${JWT_KEY:-jwt_key_only_for_dev} 
+      PROD_DB_DIALECT: postgres 
+      PROD_DB_HOSTNAME: conduit-db
+      PROD_DB_PASSWORD: *db-password
+      PROD_DB_USERNAME: *db-user
+      PROD_DB_NAME: *db-name
+    ports:
+      - "127.0.0.1:3001:3001"
+
+volumes:
+  conduit-db-data:

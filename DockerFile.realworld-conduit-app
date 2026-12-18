@@ -1,0 +1,19 @@
+FROM node:22.12-alpine
+
+ENV NODE_ENV=production
+
+RUN apk add --no-cache git
+
+WORKDIR /app
+
+RUN git clone https://github.com/TonyMckes/conduit-realworld-example-app.git . && git checkout 5e127d8
+
+RUN npm install --include=dev
+
+WORKDIR /app/backend
+
+RUN npm run build -w frontend
+
+EXPOSE 3001
+
+CMD [ "node", "index.js" ]

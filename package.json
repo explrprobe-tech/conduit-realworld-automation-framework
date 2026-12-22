@@ -1,0 +1,26 @@
+{
+  "name": "conduit-realworld-automation-framework",
+  "version": "1.0.0",
+  "description": "Test automation framework for the [RealWorld Conduit](https://github.com/TonyMckes/conduit-realworld-example-app) app: API, UI and database checks.",
+  "main": "index.js",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/explrprobe-tech/conduit-realworld-automation-framework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/explrprobe-tech/conduit-realworld-automation-framework/issues"
+  },
+  "homepage": "https://github.com/explrprobe-tech/conduit-realworld-automation-framework#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

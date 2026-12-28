@@ -1,10 +1,19 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '../../fixtures'
 
-test('Home page opens', async ({ page }) => {
-    await page.goto('/');
-    
+
+test('Home page opens', async ({ page, homePage}) => {
+    await homePage.open();
+
     await expect(page).toHaveTitle('Conduit');
-    await expect(page.getByRole('navigation').getByRole('link', {name: 'conduit'})).toBeVisible();
-    await expect(page.getByRole('heading', {level: 1, name: 'conduit'})).toBeVisible();
-    await expect(page.getByText('A place to share your knowledge.')).toBeVisible();
+    await expect(homePage.headingMain()).toBeVisible();
+    await expect(homePage.linkNavigation()).toBeVisible();
+    await expect(homePage.pageDescription()).toBeVisible();
+});
+
+test('Sign up link opens Register page', async ({ page, homePage ,registerPage}) => {
+    await homePage.open();
+
+    await homePage.signUpLink().click();
+    await expect(page).toHaveURL(registerPage.url);
+    await expect(registerPage.heading()).toBeVisible();
 });

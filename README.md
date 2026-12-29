@@ -2,7 +2,7 @@
 
 Test automation framework for the [RealWorld Conduit](https://github.com/TonyMckes/conduit-realworld-example-app) app: API, UI and database checks.
 
-**Status:** in progress. The local test stand (app + PostgreSQL in Docker) is ready; the framework itself (TypeScript, Playwright) is next.
+**Status:** in progress. The local test stand and the first API and UI tests are ready; CI/CD and wider test coverage are next.
 
 ## Requirements
 
@@ -17,6 +17,39 @@ docker compose up --build
 Open http://localhost:3001. The site and the API (`/api/...`) are served on the same port.
 
 No setup is needed: every setting has a default value for local runs.
+
+## Running the tests
+
+The app must be running first: `docker compose up -d --build`.
+
+### In Docker
+
+No Node.js or browsers needed on your machine.
+
+```bash
+docker build -f DockerFile.automation-framework -t conduit-tests .
+docker run --init --network conduit-realworld-automation-framework_default -e BASE_URL=http://conduit-app:3001 --name conduit-tests-run conduit-tests
+```
+
+After changing the tests, build the image again.
+
+### Locally
+
+Requires Node.js 22+.
+
+```bash
+npm ci
+npx playwright install chromium
+npx playwright test
+```
+
+| Command | What it does |
+|---|---|
+| `npx playwright test --ui` | Run tests in UI mode |
+| `npx playwright show-report` | Open the HTML report |
+| `npm run typecheck` | Check TypeScript types |
+
+`BASE_URL` sets the app address. Default: `http://localhost:3001`.
 
 ## Services
 

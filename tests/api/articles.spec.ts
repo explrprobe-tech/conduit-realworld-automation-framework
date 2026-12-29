@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 
-test('GET /api/article/ returns array and count of articles', async ({ articlesApi }) => {
+test('GET /api/articles/ returns array and count of articles', async ({ articlesApi }) => {
     const response = await articlesApi.getArticles();
     const body = await response.json();
 

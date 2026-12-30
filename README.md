@@ -18,22 +18,19 @@ Open http://localhost:3001. The site and the API (`/api/...`) are served on the 
 
 No setup is needed: every setting has a default value for local runs.
 
-## Running the tests
-
-The app must be running first: `docker compose up -d --build`.
-
 ### In Docker
 
-No Node.js or browsers needed on your machine.
+No Node.js or browsers needed on your machine. One command starts the database and the app, waits until they are ready, and runs the tests:
 
 ```bash
-docker build -f DockerFile.automation-framework -t conduit-tests .
-docker run --init --network conduit-realworld-automation-framework_default -e BASE_URL=http://conduit-app:3001 --name conduit-tests-run conduit-tests
+docker compose run --rm --build tests
 ```
 
-After changing the tests, build the image again.
+The HTML report is saved to `playwright-report/index.html`. The app keeps running after the tests; stop it with `docker compose down`.
 
 ### Locally
+
+The app must be running first: `docker compose up -d --build`.
 
 Requires Node.js 22+.
 

@@ -36,8 +36,30 @@ services:
       PROD_DB_PASSWORD: *db-password
       PROD_DB_USERNAME: *db-user
       PROD_DB_NAME: *db-name
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/api/tags"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
     ports:
       - "127.0.0.1:3001:3001"
+
+  tests:
+    profiles: ["tests"]
+    depends_on:
+      conduit-app:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: DockerFile.automation-framework
+    environment:
+      BASE_URL: http://conduit-app:3001
+    volumes:
+      - ./playwright-report:/app/playwright-report
+    init: true
+    ipc: host
+
 
 volumes:
   conduit-db-data:

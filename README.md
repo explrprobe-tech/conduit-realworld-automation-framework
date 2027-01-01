@@ -1,8 +1,9 @@
 # conduit-realworld-automation-framework
+[![tests](https://github.com/explrprobe-tech/conduit-realworld-automation-framework/actions/workflows/tests-ci-pipelines.yml/badge.svg?branch=main)](https://github.com/explrprobe-tech/conduit-realworld-automation-framework/actions/workflows/tests-ci-pipelines.yml)
 
 Test automation framework for the [RealWorld Conduit](https://github.com/TonyMckes/conduit-realworld-example-app) app: API, UI and database checks.
 
-**Status:** in progress. The local test stand and the first API and UI tests are ready; CI/CD and wider test coverage are next.
+**Status:** in progress. The local test stand, CI and the first API and UI tests are ready; wider test coverage is next.
 
 ## Requirements
 

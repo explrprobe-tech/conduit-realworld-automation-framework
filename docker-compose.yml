@@ -55,6 +55,7 @@ services:
       dockerfile: DockerFile.automation-framework
     environment:
       BASE_URL: http://conduit-app:3001
+      CI: ${CI:-}
     volumes:
       - ./playwright-report:/app/playwright-report
     init: true

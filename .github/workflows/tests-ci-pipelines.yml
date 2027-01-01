@@ -1,0 +1,23 @@
+name: tests-ci-pipelines
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out code
+              uses: actions/checkout@v7
+            
+            - name: Run tests
+              run: docker compose run --rm --build tests
+
+            - name: Save report
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v7
+              with:
+                name: playwright-report
+                path: playwright-report/
